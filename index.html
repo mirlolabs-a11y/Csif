@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Calculadora de subidas salariales CSIF Euskadi 2025-2028. Acuerdo Marco para el Empleo Público.">
+    <title>Calculadora Subidas Salariales CSIF Euskadi 2025-2028</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #00693E 0%, #008751 100%); min-height: 100vh; padding: 15px; display: flex; justify-content: center; align-items: center; }
+        .container { background: white; border-radius: 20px; box-shadow: 0 20px 60px rgba(0,0,0,0.3); max-width: 900px; width: 100%; padding: 30px; animation: fadeIn 0.5s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .logo-header { text-align: center; margin-bottom: 25px; padding-bottom: 20px; border-bottom: 3px solid #00693E; }
+        
+        .logo-csif-container { 
+            display: inline-block;
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            border: 3px solid #00693E;
+        }
+        
+        .logo-csif-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .logo-csif-c {
+            width: 80px;
+            height: 80px;
+            border: 12px solid #00693E;
+            border-right-color: transparent;
+            border-radius: 50%;
+            position: relative;
+        }
+        
+        .logo-csif-text {
+            text-align: left;
+        }
+        
+        .logo-csif-main {
+            font-size: 48px;
+            font-weight: 900;
+            color: #000;
+            line-height: 0.9;
+            font-family: Impact, Arial Black, sans-serif;
+            letter-spacing: -2px;
+        }
+        
+        .logo-csif-euskadi {
+            font-size: 18px;
+            font-weight: 700;
+            color: #000;
+            letter-spacing: 3px;
+            margin-top: 4px;
+        }
+        
+        .logo-subtitle { 
+            font-size: 10px; 
+            color: #666; 
+            margin-top: 10px;
+        }
+        
+        .header h1 { color: #00693E; font-size: 28px; margin-bottom: 10px; font-weight: 700; }
+        .header p { color: #666; font-size: 14px; line-height: 1.5; }
+        
+        .input-section { background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); padding: 25px; border-radius: 15px; margin-bottom: 25px; border: 2px solid #00693E; }
+        .input-group { display: flex; flex-direction: column; gap: 12px; }
+        label { font-weight: 600; color: #333; font-size: 16px; text-align: center; }
+        .input-wrapper { display: flex; align-items: center; background: white; border: 3px solid #00693E; border-radius: 12px; padding: 8px 20px; transition: all 0.3s; }
+        .input-wrapper:focus-within { border-color: #008751; box-shadow: 0 0 0 4px rgba(0, 105, 62, 0.1); }
+        input[type="number"] { border: none; outline: none; font-size: 32px; font-weight: 700; color: #00693E; padding: 12px; width: 100%; text-align: center; }
+        .euro-symbol { font-size: 32px; color: #00693E; font-weight: 700; }
+        
+        button { background: linear-gradient(135deg, #00693E 0%, #008751 100%); color: white; border: none; padding: 18px 30px; font-size: 17px; font-weight: 700; border-radius: 12px; cursor: pointer; width: 100%; margin-top: 12px; transition: all 0.3s; text-transform: uppercase; letter-spacing: 0.5px; }
+        button:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(0, 105, 62, 0.4); }
+        button:active { transform: translateY(0); }
+        
+        .results { display: none; }
+        .results.show { display: block; animation: slideIn 0.5s ease-out; }
+        @keyframes slideIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .year-card { background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); border-left: 6px solid #00693E; padding: 20px; margin-bottom: 18px; border-radius: 12px; transition: all 0.3s; }
+        .year-card:hover { transform: translateX(8px); box-shadow: 0 5px 20px rgba(0,0,0,0.1); }
+        .year-card.highlight { background: linear-gradient(135deg, #00693E 0%, #008751 100%); color: white; border-left: 6px solid #FFD700; }
+        
+        .year-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; flex-wrap: wrap; gap: 10px; }
+        .year-title { font-size: 22px; font-weight: 700; }
+        .percentage-badge { background: rgba(0, 105, 62, 0.2); padding: 6px 18px; border-radius: 25px; font-weight: 700; font-size: 15px; border: 2px solid #00693E; }
+        .year-card.highlight .percentage-badge { background: rgba(255, 215, 0, 0.3); border-color: #FFD700; }
+        
+        .salary-info { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 15px; margin-top: 15px; }
+        .salary-item { background: white; padding: 16px; border-radius: 10px; border: 2px solid #e9ecef; }
+        .year-card.highlight .salary-item { background: rgba(255, 255, 255, 0.2); border-color: rgba(255, 255, 255, 0.3); }
+        .salary-label { font-size: 11px; text-transform: uppercase; opacity: 0.8; margin-bottom: 6px; font-weight: 600; letter-spacing: 0.5px; }
+        .salary-value { font-size: 22px; font-weight: 700; }
+        .increase-value { color: #28a745; font-size: 16px; font-weight: 700; margin-top: 5px; }
+        .year-card.highlight .increase-value { color: #FFD700; }
+        
+        .summary { background: linear-gradient(135deg, #28a745 0%, #20c997 100%); color: white; padding: 28px; border-radius: 15px; margin-top: 25px; text-align: center; box-shadow: 0 10px 30px rgba(40, 167, 69, 0.3); }
+        .summary h3 { font-size: 20px; margin-bottom: 15px; text-transform: uppercase; letter-spacing: 1px; }
+        .summary-value { font-size: 40px; font-weight: 700; margin: 12px 0; text-shadow: 2px 2px 4px rgba(0,0,0,0.2); }
+        .summary-detail { font-size: 14px; opacity: 0.95; line-height: 1.6; }
+        
+        .note { background: #fff3cd; border-left: 5px solid #ffc107; padding: 18px; border-radius: 10px; margin-top: 20px; font-size: 13px; color: #856404; line-height: 1.6; }
+        
+        .footer { text-align: center; margin-top: 25px; padding-top: 20px; border-top: 2px solid #e9ecef; color: #666; font-size: 12px; }
+        
+        @media (max-width: 768px) {
+            .container { padding: 20px; }
+            .header h1 { font-size: 22px; }
+            .logo-csif-container { padding: 15px; }
+            .logo-csif-c { width: 60px; height: 60px; border-width: 10px; }
+            .logo-csif-main { font-size: 38px; }
+            .logo-csif-euskadi { font-size: 15px; }
+            .logo-csif-wrapper { gap: 15px; }
+            input[type="number"] { font-size: 26px; }
+            .salary-info { grid-template-columns: 1fr; }
+            .summary-value { font-size: 32px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo-header">
+            <div class="logo-csif-container">
+                <div class="logo-csif-wrapper">
+                    <div class="logo-csif-c"></div>
+                    <div class="logo-csif-text">
+                        <div class="logo-csif-main">CSIF</div>
+                        <div class="logo-csif-euskadi">EUSKADI</div>
+                    </div>
+                </div>
+            </div>
+            <div class="logo-subtitle">Central Sindical Independiente y de Funcionarios</div>
+            
+            <div class="header">
+                <h1>💰 Calculadora de Subidas Salariales</h1>
+                <p><strong>Acuerdo Marco 2025-2028</strong><br>Mejora del Empleo Público y Servicio a la Ciudadanía<br><em>Firmado el 27 de noviembre de 2025</em></p>
+            </div>
+        </div>
+
+        <div class="input-section">
+            <div class="input-group">
+                <label for="salario">💵 Introduce tu salario neto mensual actual (diciembre 2024):</label>
+                <div class="input-wrapper">
+                    <input type="number" id="salario" placeholder="1500" step="0.01" min="0" autofocus>
+                    <span class="euro-symbol">€</span>
+                </div>
+                <button onclick="calcular()">🔍 Calcular mis subidas</button>
+            </div>
+        </div>
+
+        <div id="resultados" class="results"></div>
+
+        <div class="footer">
+            <p><strong>CSIF Euskadi</strong> - Central Sindical Independiente y de Funcionarios</p>
+            <p style="margin-top: 5px;">Calculadora basada en el Acuerdo Marco firmado por CSIF-UGT con el Gobierno de España</p>
+        </div>
+    </div>
+
+    <script>
+        function calcular() {
+            const salarioInput = document.getElementById('salario').value;
+            const salarioBase = parseFloat(salarioInput);
+
+            if (!salarioBase || salarioBase <= 0) {
+                alert('⚠️ Por favor, introduce un salario válido mayor que 0€');
+                return;
+            }
+
+            const salario2024 = salarioBase;
+            const salario2025 = salario2024 * 1.025;
+            const salario2026 = salario2025 * 1.02;
+            const salario2027 = salario2026 * 1.045;
+            const salario2028 = salario2027 * 1.02;
+
+            const incremento2025 = salario2025 - salario2024;
+            const incremento2026 = salario2026 - salario2025;
+            const incremento2027 = salario2027 - salario2026;
+            const incremento2028 = salario2028 - salario2027;
+
+            const incrementoTotal = salario2028 - salario2024;
+            const porcentajeTotal = ((salario2028 / salario2024 - 1) * 100).toFixed(2);
+
+            const resultadosHTML = `
+                <div class="year-card">
+                    <div class="year-header">
+                        <span class="year-title">📅 2024 (Actual)</span>
+                        <span class="percentage-badge">Base de cálculo</span>
+                    </div>
+                    <div class="salary-info">
+                        <div class="salary-item">
+                            <div class="salary-label">💵 Salario Mensual</div>
+                            <div class="salary-value">${formatCurrency(salario2024)}</div>
+                        </div>
+                        <div class="salary-item">
+                            <div class="salary-label">📊 Salario Anual (x12)</div>
+                            <div class="salary-value">${formatCurrency(salario2024 * 12)}</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="year-card highlight">
+                    <div class="year-header">
+                        <span class="year-title">📅 2025</span>
+                        <span class="percentage-badge">+2,5% ⭐</span>
+                    </div>
+                    <div class="salary-info">
+                        <div class="salary-item">
+                            <div class="salary-label">💵 Salario Mensual</div>
+                            <div class="salary-value">${formatCurrency(salario2025)}</div>
+                            <div class="increase-value">↑ ${formatCurrency(incremento2025)}</div>
+                        </div>
+                        <div class="salary-item">
+                            <div class="salary-label">📊 Salario Anual (x12)</div>
+                            <div class="salary-value">${formatCurrency(salario2025 * 12)}</div>
+                            <div class="increase-value">↑ ${formatCurrency(incremento2025 * 12)}</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="year-card">
+                    <div class="year-header">
+                        <span class="year-title">📅 2026</span>
+                        <span class="percentage-badge">+2%</span>
+                    </div>
+                    <div class="salary-info">
+                        <div class="salary-item">
+                            <div class="salary-label">💵 Salario Mensual</div>
+                            <div class="salary-value">${formatCurrency(salario2026)}</div>
+                            <div class="increase-value">↑ ${formatCurrency(incremento2026)}</div>
+                        </div>
+                        <div class="salary-item">
+                            <div class="salary-label">📊 Salario Anual (x12)</div>
+                            <div class="salary-value">${formatCurrency(salario2026 * 12)}</div>
+                            <div class="increase-value">↑ ${formatCurrency(incremento2026 * 12)}</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="year-card">
+                    <div class="year-header">
+                        <span class="year-title">📅 2027</span>
+                        <span class="percentage-badge">+4,5% 🚀</span>
+                    </div>
+                    <div class="salary-info">
+                        <div class="salary-item">
+                            <div class="salary-label">💵 Salario Mensual</div>
+                            <div class="salary-value">${formatCurrency(salario2027)}</div>
+                            <div class="increase-value">↑ ${formatCurrency(incremento2027)}</div>
+                        </div>
+                        <div class="salary-item">
+                            <div class="salary-label">📊 Salario Anual (x12)</div>
+                            <div class="salary-value">${formatCurrency(salario2027 * 12)}</div>
+                            <div class="increase-value">↑ ${formatCurrency(incremento2027 * 12)}</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="year-card">
+                    <div class="year-header">
+                        <span class="year-title">📅 2028</span>
+                        <span class="percentage-badge">+2%</span>
+                    </div>
+                    <div class="salary-info">
+                        <div class="salary-item">
+                            <div class="salary-label">💵 Salario Mensual</div>
+                            <div class="salary-value">${formatCurrency(salario2028)}</div>
+                            <div class="increase-value">↑ ${formatCurrency(incremento2028)}</div>
+                        </div>
+                        <div class="salary-item">
+                            <div class="salary-label">📊 Salario Anual (x12)</div>
+                            <div class="salary-value">${formatCurrency(salario2028 * 12)}</div>
+                            <div class="increase-value">↑ ${formatCurrency(incremento2028 * 12)}</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="summary">
+                    <h3>🎯 Incremento Total Acumulado (2024-2028)</h3>
+                    <div class="summary-value">${formatCurrency(incrementoTotal)}/mes</div>
+                    <div class="summary-detail">Equivalente a <strong>${formatCurrency(incrementoTotal * 12)}</strong> al año</div>
+                    <div class="summary-detail" style="margin-top: 15px; font-size: 18px;">
+                        📈 Porcentaje de incremento acumulado: <strong>+${porcentajeTotal}%</strong>
+                    </div>
+                    <div class="summary-detail" style="margin-top: 10px;">
+                        Tu salario pasará de <strong>${formatCurrency(salario2024)}/mes</strong> a <strong>${formatCurrency(salario2028)}/mes</strong>
+                    </div>
+                </div>
+
+                <div class="note">
+                    <strong>📌 Información importante:</strong><br>
+                    • El incremento de 2025 (2,5%) incluye un 0,5% adicional consolidable con efectos desde el 1 de enero de 2025.<br>
+                    • Todos los incrementos son de carácter consolidable y se abonarán en las retribuciones vigentes a 31 de diciembre del año anterior.<br>
+                    • Los cálculos están basados en el Acuerdo Marco firmado el 27 de noviembre de 2025 entre el Gobierno de España, UGT y CSIF.<br>
+                    • Estos son incrementos fijos garantizados, no pueden ser compensados ni absorbidos.
+                </div>
+            `;
+
+            const resultadosDiv = document.getElementById('resultados');
+            resultadosDiv.innerHTML = resultadosHTML;
+            resultadosDiv.classList.add('show');
+            
+            setTimeout(() => {
+                resultadosDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }, 100);
+        }
+
+        function formatCurrency(amount) {
+            return new Intl.NumberFormat('es-ES', {
+                style: 'currency',
+                currency: 'EUR',
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            }).format(amount);
+        }
+
+        document.getElementById('salario').addEventListener('keypress', function(event) {
+            if (event.key === 'Enter') {
+                calcular();
+            }
+        });
+
+        window.addEventListener('load', () => {
+            document.getElementById('salario').focus();
+        });
+    </script>
+</body>
+</html>
